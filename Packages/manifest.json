@@ -1,5 +1,8 @@
 {
   "dependencies": {
+    "com.nickmaltbie.screenmanager": "https://github.com/nicholas-maltbie/ScreenManager.git?path=/Packages/com.nickmaltbie.screenmanager/",
+    "com.nickmaltbie.statemachineunity": "https://github.com/nicholas-maltbie/StateMachineUnity.git#release/latest",
+    "com.nickmaltbie.testutilsunity": "https://github.com/nicholas-maltbie/TestUtilsUnity.git#release/latest",
     "com.unity.ai.navigation": "2.0.10",
     "com.unity.cinemachine": "3.1.4",
     "com.unity.collab-proxy": "2.11.3",

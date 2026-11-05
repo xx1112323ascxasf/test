@@ -1,5 +1,35 @@
 {
   "dependencies": {
+    "com.nickmaltbie.screenmanager": {
+      "version": "https://github.com/nicholas-maltbie/ScreenManager.git?path=/Packages/com.nickmaltbie.screenmanager/",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.inputsystem": "1.0.2",
+        "com.unity.modules.audio": "1.0.0",
+        "com.unity.textmeshpro": "1.0.0"
+      },
+      "hash": "2aef2af00b94bdf2b5bdae471536b419ae22241f"
+    },
+    "com.nickmaltbie.statemachineunity": {
+      "version": "https://github.com/nicholas-maltbie/StateMachineUnity.git#release/latest",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.nickmaltbie.testutilsunity": "1.1.0",
+        "com.unity.inputsystem": "1.0.0"
+      },
+      "hash": "fc3e9680994961154567116d5065280deb310b07"
+    },
+    "com.nickmaltbie.testutilsunity": {
+      "version": "https://github.com/nicholas-maltbie/TestUtilsUnity.git#release/latest",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.inputsystem": "1.0.0"
+      },
+      "hash": "a6d6e4d3e748bb176a79dffaa7d157cbc943be30"
+    },
     "com.unity.ai.navigation": {
       "version": "2.0.10",
       "depth": 0,
@@ -211,6 +241,14 @@
         "com.unity.modules.jsonserialize": "1.0.0"
       },
       "url": "https://packages.unity.com"
+    },
+    "com.unity.textmeshpro": {
+      "version": "5.0.0",
+      "depth": 1,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.ugui": "2.0.0"
+      }
     },
     "com.unity.timeline": {
       "version": "1.8.10",
