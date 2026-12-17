@@ -3,12 +3,15 @@ using UnityEngine;
 public class Player3Movement : MonoBehaviour
 {
     private CharacterController controller;
+    private Player3CameraRotation cameraRotation;
     public float moveSpeed = 5f;
     public bool IsMoving { get; private set; }
+    public Vector3 MovementDirection { get; private set; }
 
     private void Start()
     {
         controller = GetComponent<CharacterController>();
+        cameraRotation = GetComponent<Player3CameraRotation>();
     }
 
     private void Update()
@@ -17,11 +20,15 @@ public class Player3Movement : MonoBehaviour
         float v = Input.GetAxisRaw("Vertical");
 
         Vector2 moveInput = new Vector2(h, v);
-        IsMoving = moveInput != Vector2.zero;
+        IsMoving = moveInput.sqrMagnitude > 0f;
 
         if (IsMoving)
         {
             SendMessage("MoveCharacter", moveInput, SendMessageOptions.DontRequireReceiver);
+        }
+        else
+        {
+            MovementDirection = Vector3.zero;
         }
 
         if (Input.GetButtonDown("Jump"))
@@ -32,9 +39,12 @@ public class Player3Movement : MonoBehaviour
 
     public void MoveCharacter(Vector2 input)
     {
-        Vector3 move = transform.right * input.x + transform.forward * input.y;
+        Vector3 move = cameraRotation != null
+            ? cameraRotation.GetMovementDirection(input)
+            : transform.right * input.x + transform.forward * input.y;
         move.y = 0f;
-        controller.Move(move.normalized * moveSpeed * Time.deltaTime);
+        MovementDirection = move.normalized;
+        controller.Move(MovementDirection * moveSpeed * Time.deltaTime);
     }
 
     public void OnJump()
